@@ -148,6 +148,7 @@
 		}
 		const pacote = form.pacote.value;
 		const bairro = form.bairro.value.trim();
+		const local = form.local.value;
 		const criancas = form.criancas.value;
 
 		sendToSheet(Object.assign({
@@ -157,6 +158,7 @@
 			idade: form.idade.value,
 			pacote: pacote,
 			bairro: bairro,
+			local_definido: local,
 			criancas: criancas,
 			pagina: location.href.split('#')[0],
 			website: form.website.value
@@ -167,6 +169,7 @@
 			: 'Olá! Vim pelo site da Gol Festa e gostaria de consultar uma data para o aniversário.',
 			'Nome: ' + nome];
 		if (dataBr) linhas.push('Data da festa: ' + dataBr);
+		if (local) linhas.push('Já tem local definido: ' + (local === 'Sim' ? 'Sim' : 'Não, quero conhecer espaços parceiros'));
 		if (bairro) linhas.push('Local/Bairro: ' + bairro);
 		if (form.idade.value) linhas.push('Idade do aniversariante: ' + form.idade.value);
 		if (criancas) linhas.push('Quantidade aproximada de crianças: ' + criancas);
